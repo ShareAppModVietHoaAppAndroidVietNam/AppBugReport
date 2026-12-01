@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" id="metaThemeColor" content="#03120e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="BÁO CÁO LỖI - Cổng kết nối chính thức, báo cáo khi sử dụng bị lỗi." />
+  <link rel="canonical" href="https://shareappmodviethoaappandroidvietnam.github.io/Join-Telegram/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="Share App Mod - Viet Hoa App Android VN" />
+  <meta property="og:title" content="BÁO CÁO LỖI APP" />
+  <meta property="og:description" content="Cổng kết nối chính thức, khi ứng dụng bị lỗi." />
+  <meta property="og:url" content="https://shareappmodviethoaappandroidvietnam.github.io/Join-Telegram/" />
+  <meta property="og:image" content="https://lh3.googleusercontent.com/pw/AP1GczMDary6UTr0959o1yQGc6UFQkQ8uX8WcCMuG3bgm8Y1ohGLbhp6OEwpmThGOv4Sg_utDAFb7CNQpOO4lzklpyz90a5Pb4vVjdfPTIn-2w20BvoeKP372V0gMMW1T2NeQTlVMsC8zAUoaCyxZEtEwDW7=w720-h720-s-no-gm?authuser=0" />
+  <meta property="og:image:alt" content="Logo thương hiệu Share App Mod - Viet Hoa App Android VN" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BÁO CÁO LỖI APP" />
+  <meta name="twitter:description" content="Cổng kết nối chính thức, khi ứng dụng bị lỗi." />
+  <meta name="twitter:image" content="https://lh3.googleusercontent.com/pw/AP1GczMDary6UTr0959o1yQGc6UFQkQ8uX8WcCMuG3bgm8Y1ohGLbhp6OEwpmThGOv4Sg_utDAFb7CNQpOO4lzklpyz90a5Pb4vVjdfPTIn-2w20BvoeKP372V0gMMW1T2NeQTlVMsC8zAUoaCyxZEtEwDW7=w720-h720-s-no-gm?authuser=0" />
+
+  <title>BÁO CÁO LỖI APP</title>
+
+  <!-- Google Fonts: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & EMERALD 3D LUXURY THEME SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-main: #03120e;
+      --bg-deep: #010806;
+      --accent-emerald: #10b981;
+      --accent-bright: #a7f3d0;
+      --accent-jade: #34d399;
+      --accent-deep: #047857;
+      --platinum: #ecfdf5;
+      --champagne: #f6e0b5;
+      --gold: #f9dc92;
+      --text-primary: #f0fdf9;
+      --text-secondary: rgba(236, 253, 245, 0.8);
+      --text-muted: rgba(209, 250, 229, 0.56);
+
+      --glass-surface: linear-gradient(
+        145deg,
+        rgba(6, 36, 28, 0.76) 0%,
+        rgba(3, 18, 14, 0.68) 52%,
+        rgba(8, 44, 34, 0.78) 100%
+      );
+      --subcard-bg: rgba(2, 16, 12, 0.62);
+      --subcard-border: rgba(52, 211, 153, 0.28);
+      --input-bg: rgba(2, 14, 11, 0.78);
+      --input-border: rgba(52, 211, 153, 0.28);
+      --input-focus: rgba(52, 211, 153, 0.85);
+
+      --prism-gradient: conic-gradient(
+        from 140deg at 50% 50%,
+        rgba(236, 253, 245, 0.58),
+        rgba(16, 185, 129, 0.78),
+        rgba(246, 224, 181, 0.64),
+        rgba(5, 150, 105, 0.7),
+        rgba(167, 243, 208, 0.65),
+        rgba(236, 253, 245, 0.58)
+      );
+
+      --card-shadow:
+        0 28px 60px -14px rgba(0, 6, 4, 0.9),
+        0 12px 28px -8px rgba(4, 120, 87, 0.34),
+        0 0 42px -10px rgba(16, 185, 129, 0.28);
+
+      --card-bevel:
+        inset 0 1.5px 1.5px rgba(236, 253, 245, 0.32),
+        inset 0 -1.5px 1.5px rgba(16, 185, 129, 0.22),
+        inset 0 0 28px rgba(16, 185, 129, 0.08);
+
+      --grid-color: rgba(52, 211, 153, 0.065);
+      --aurora-1: rgba(16, 185, 129, 0.28);
+      --aurora-2: rgba(5, 150, 105, 0.24);
+      --aurora-3: rgba(20, 184, 166, 0.26);
+      --blob-opacity: 0.68;
+
+      --radius-xl: 34px;
+      --radius-lg: 26px;
+      --radius-md: 20px;
+      --radius-pill: 999px;
+      --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="light"] {
+      --bg-main: #d8f5eb;
+      --bg-deep: #bcead9;
+      --accent-emerald: #059669;
+      --accent-bright: #10b981;
+      --accent-jade: #047857;
+      --accent-deep: #065f46;
+      --platinum: #042f24;
+      --champagne: #b45309;
+      --gold: #92400e;
+      --text-primary: #042f24;
+      --text-secondary: rgba(4, 47, 36, 0.82);
+      --text-muted: rgba(4, 47, 36, 0.6);
+
+      --glass-surface: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.82) 0%,
+        rgba(226, 252, 242, 0.72) 52%,
+        rgba(245, 255, 251, 0.86) 100%
+      );
+      --subcard-bg: rgba(255, 255, 255, 0.68);
+      --subcard-border: rgba(5, 150, 105, 0.26);
+      --input-bg: rgba(255, 255, 255, 0.88);
+      --input-border: rgba(5, 150, 105, 0.3);
+      --input-focus: rgba(5, 150, 105, 0.88);
+
+      --prism-gradient: conic-gradient(
+        from 140deg at 50% 50%,
+        rgba(255, 255, 255, 0.96),
+        rgba(16, 185, 129, 0.72),
+        rgba(217, 119, 6, 0.45),
+        rgba(13, 148, 136, 0.55),
+        rgba(255, 255, 255, 0.96)
+      );
+
+      --card-shadow:
+        0 22px 46px -14px rgba(4, 47, 36, 0.16),
+        0 8px 22px -6px rgba(5, 150, 105, 0.16);
+
+      --card-bevel:
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96),
+        inset 0 -1px 1px rgba(5, 150, 105, 0.16),
+        inset 0 0 22px rgba(255, 255, 255, 0.42);
+
+      --grid-color: rgba(5, 150, 105, 0.085);
+      --aurora-1: rgba(52, 211, 153, 0.32);
+      --aurora-2: rgba(20, 184, 166, 0.22);
+      --aurora-3: rgba(16, 185, 129, 0.28);
+      --blob-opacity: 0.46;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      transition: background-color 0.55s var(--ease-luxe), color 0.45s var(--ease-luxe);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 0%, var(--bg-main) 0%, var(--bg-deep) 100%);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding:
+        max(14px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-right))
+        max(28px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-left));
+    }
+
+    img, svg, canvas {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       3. DYNAMIC EMERALD LUXURY STAGE & 3D CANVAS
+       ========================================================================== */
+    .luxury-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 8%, var(--bg-main) 0%, var(--bg-deep) 100%);
+      transition: background 0.6s var(--ease-luxe);
+    }
+
+    .aurora-mesh {
+      position: absolute;
+      inset: -18%;
+      background:
+        radial-gradient(circle at 22% 18%, var(--aurora-1) 0%, transparent 48%),
+        radial-gradient(circle at 82% 28%, var(--aurora-2) 0%, transparent 52%),
+        radial-gradient(circle at 50% 82%, var(--aurora-3) 0%, transparent 54%);
+      filter: blur(26px);
+      animation: auroraDrift 18s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-2%, -2%, 0) scale(1); }
+      50% { transform: translate3d(2.5%, 1.5%, 0) scale(1.05); }
+      100% { transform: translate3d(-1.5%, 3%, 0) scale(1.02); }
+    }
+
+    .tech-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 34px 34px;
+      -webkit-mask-image: radial-gradient(circle at 50% 42%, rgba(0, 0, 0, 0.95) 18%, transparent 82%);
+      mask-image: radial-gradient(circle at 50% 42%, rgba(0, 0, 0, 0.95) 18%, transparent 82%);
+    }
+
+    .liquid-blob {
+      position: absolute;
+      border-radius: 44% 56% 62% 38% / 48% 42% 58% 52%;
+      filter: blur(88px);
+      opacity: var(--blob-opacity);
+      will-change: transform, border-radius;
+      transition: opacity 0.6s var(--ease-luxe);
+    }
+
+    .blob-alpha {
+      width: 360px;
+      height: 360px;
+      top: -6%;
+      left: -12%;
+      background: linear-gradient(135deg, #34d399 0%, #047857 60%, #10b981 100%);
+      animation: blobMorphA 16s ease-in-out infinite alternate;
+    }
+
+    .blob-beta {
+      width: 390px;
+      height: 390px;
+      top: 34%;
+      right: -16%;
+      background: linear-gradient(135deg, #059669 0%, #0d9488 55%, #6ee7b7 100%);
+      animation: blobMorphB 20s ease-in-out infinite alternate;
+    }
+
+    .blob-gamma {
+      width: 330px;
+      height: 330px;
+      bottom: -8%;
+      left: 8%;
+      background: linear-gradient(135deg, #065f46 0%, #10b981 55%, #2dd4bf 100%);
+      animation: blobMorphC 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes blobMorphA {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+        border-radius: 44% 56% 62% 38% / 48% 42% 58% 52%;
+      }
+      100% {
+        transform: translate3d(38px, 46px, 0) rotate(28deg) scale(1.08);
+        border-radius: 58% 42% 38% 62% / 55% 60% 40% 45%;
+      }
+    }
+
+    @keyframes blobMorphB {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+        border-radius: 52% 48% 36% 64% / 44% 58% 42% 56%;
+      }
+      100% {
+        transform: translate3d(-44px, -36px, 0) rotate(-32deg) scale(1.06);
+        border-radius: 38% 62% 56% 44% / 62% 38% 62% 38%;
+      }
+    }
+
+    @keyframes blobMorphC {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        border-radius: 60% 40% 52% 48% / 42% 54% 46% 58%;
+      }
+      100% {
+        transform: translate3d(28px, -42px, 0) scale(1.1);
+        border-radius: 42% 58% 44% 56% / 58% 42% 58% 42%;
+      }
+    }
+
+    #android3dStage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #android3dStage canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+
+    /* ==========================================================================
+       4. LAYOUT & 3D EMERALD LIQUID GLASS CARD ARCHITECTURE
+       ========================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .luxe-card {
+      --mx: 50%;
+      --my: 25%;
+      position: relative;
+      border-radius: var(--radius-xl);
+      background: var(--glass-surface);
+      backdrop-filter: blur(26px) saturate(175%);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      box-shadow: var(--card-shadow), var(--card-bevel);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      animation: cardRise 0.78s var(--ease-luxe) forwards;
+      transition:
+        background 0.55s var(--ease-luxe),
+        box-shadow 0.55s var(--ease-luxe),
+        transform 0.35s var(--ease-luxe);
+    }
+
+    .luxe-card:nth-child(1) { animation-delay: 0.04s; }
+    .luxe-card:nth-child(2) { animation-delay: 0.12s; }
+    .luxe-card:nth-child(3) { animation-delay: 0.2s; }
+    .luxe-card:nth-child(4) { animation-delay: 0.28s; }
+
+    @keyframes cardRise {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Prism Emerald & Champagne Border */
+    .luxe-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1.35px;
+      border-radius: inherit;
+      background: var(--prism-gradient);
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Pointer / Touch Spotlight Refraction */
+    .luxe-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        350px circle at var(--mx) var(--my),
+        rgba(167, 243, 208, 0.2),
+        rgba(16, 185, 129, 0.08) 42%,
+        transparent 75%
+      );
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    html[data-theme="light"] .luxe-card::after {
+      background: radial-gradient(
+        350px circle at var(--mx) var(--my),
+        rgba(255, 255, 255, 0.68),
+        rgba(16, 185, 129, 0.16) 42%,
+        transparent 75%
+      );
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Ripple Host */
+    .ripple-host {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .liquid-ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(
+        circle,
+        rgba(167, 243, 208, 0.48) 0%,
+        rgba(16, 185, 129, 0.24) 48%,
+        transparent 75%
+      );
+      pointer-events: none;
+      animation: rippleWave 0.68s var(--ease-luxe) forwards;
+      z-index: 10;
+    }
+
+    @keyframes rippleWave {
+      to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* ==========================================================================
+       5. FLOATING TOPBAR
+       ========================================================================== */
+    .topbar {
+      border-radius: var(--radius-pill);
+      padding: 10px 14px 10px 18px;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--platinum);
+      white-space: nowrap;
+    }
+
+    .led-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow:
+        0 0 8px #34d399,
+        0 0 18px rgba(16, 185, 129, 0.92);
+      flex-shrink: 0;
+      animation: ledPulse 2.1s ease-in-out infinite;
+    }
+
+    .led-dot.emerald {
+      background: #6ee7b7;
+      box-shadow:
+        0 0 8px #6ee7b7,
+        0 0 18px rgba(52, 211, 153, 0.9);
+    }
+
+    @keyframes ledPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.26);
+        opacity: 0.65;
+      }
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--subcard-border);
+      background: var(--subcard-bg);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 0.25s var(--ease-luxe), border-color 0.25s ease, background 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-jade);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.96);
+    }
+
+    .theme-toggle svg {
+      width: 15px;
+      height: 15px;
+      color: var(--champagne);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       6. HERO / BRAND CARD
+       ========================================================================== */
+    .hero-card {
+      padding: 26px 22px 28px;
+      text-align: center;
+    }
+
+    .microchip-svg {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      height: 112px;
+      pointer-events: none;
+      opacity: 0.88;
+      z-index: 1;
+    }
+
+    .circuit-trace {
+      fill: none;
+      stroke: var(--accent-jade);
+      stroke-width: 1.25;
+      stroke-opacity: 0.4;
+      stroke-dasharray: 90 140;
+      animation: traceFlow 5.5s linear infinite;
+    }
+
+    .circuit-trace.alt {
+      animation-duration: 7s;
+      animation-direction: reverse;
+      stroke: var(--champagne);
+      stroke-opacity: 0.36;
+    }
+
+    @keyframes traceFlow {
+      to {
+        stroke-dashoffset: -230;
+      }
+    }
+
+    .circuit-pad {
+      fill: var(--accent-jade);
+      animation: padGlow 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes padGlow {
+      from { opacity: 0.38; r: 2.2; }
+      to { opacity: 1; r: 3.4; }
+    }
+
+    /* Logo Pedestal (160px) */
+    .logo-pedestal {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      margin: 12px auto 20px;
+      display: grid;
+      place-items: center;
+      animation: pedestalFloat 5.2s ease-in-out infinite;
+    }
+
+    @keyframes pedestalFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(52, 211, 153, 0.54);
+      animation: spinSlow 24s linear infinite;
+      pointer-events: none;
+    }
+
+    .prism-ring {
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: conic-gradient(
+        from 0deg,
+        #10b981,
+        #ecfdf5,
+        #f6e0b5,
+        #047857,
+        #34d399,
+        #10b981
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinReverse 14s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      to { transform: rotate(-360deg); }
+    }
+
+    .crystal-core {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 32% 28%,
+        rgba(167, 243, 208, 0.28) 0%,
+        rgba(4, 30, 23, 0.88) 68%,
+        rgba(1, 10, 8, 0.96) 100%
+      );
+      box-shadow:
+        0 14px 32px rgba(4, 120, 87, 0.42),
+        inset 0 2px 6px rgba(236, 253, 245, 0.38),
+        inset 0 -4px 12px rgba(16, 185, 129, 0.3);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      transition: transform 0.38s var(--ease-luxe);
+    }
+
+    .logo-pedestal:hover .crystal-core {
+      transform: scale(1.045);
+    }
+
+    #brandLogoCanvas {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      filter: drop-shadow(0 0 13px rgba(52, 211, 153, 0.6));
+      transition: opacity 0.3s ease;
+    }
+
+    #brandLogoFallback {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      object-fit: cover;
+      mix-blend-mode: lighten;
+      -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 74%);
+      mask-image: radial-gradient(circle, #000 58%, transparent 74%);
+      filter: drop-shadow(0 0 13px rgba(52, 211, 153, 0.6));
+      display: none;
+    }
+
+    .verify-seal {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #34d399 0%, #047857 100%);
+      border: 2px solid #ecfdf5;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 16px rgba(5, 150, 105, 0.72);
+      z-index: 4;
+    }
+
+    .verify-seal svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .hero-title {
+      margin: 0 0 12px;
+      font-size: clamp(1.16rem, 4.4vw, 1.42rem);
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      background: linear-gradient(
+        135deg,
+        var(--platinum) 0%,
+        var(--accent-bright) 46%,
+        var(--champagne) 100%
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    html[data-theme="light"] .hero-title {
+      background: linear-gradient(135deg, #042f24 0%, #059669 52%, #b45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--subcard-bg);
+      border: 1px solid var(--subcard-border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    /* ==========================================================================
+       7. BUG REPORT FORM CARD
+       ========================================================================== */
+    .report-card {
+      padding: 24px 22px 26px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-jade);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      margin: 5px 0 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .priority-chip {
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(246, 224, 181, 0.14);
+      border: 1px solid rgba(246, 224, 181, 0.36);
+      color: var(--champagne);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .bug-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .req-star {
+      color: #fb7185;
+      margin-left: 2px;
+    }
+
+    .opt-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field-control {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      font-weight: 500;
+      outline: none;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.22);
+      transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.3s ease;
+    }
+
+    .field-control::placeholder {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .field-control:focus {
+      border-color: var(--input-focus);
+      box-shadow:
+        0 0 0 3.5px rgba(16, 185, 129, 0.2),
+        inset 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+
+    .field-control.is-invalid {
+      border-color: #fb7185;
+      box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.22);
+    }
+
+    select.field-control {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 42px;
+      cursor: pointer;
+    }
+
+    select.field-control option {
+      background-color: #041b15;
+      color: #f0fdf9;
+    }
+
+    html[data-theme="light"] select.field-control option {
+      background-color: #ffffff;
+      color: #042f24;
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 14px;
+      width: 18px;
+      height: 18px;
+      color: var(--accent-jade);
+      pointer-events: none;
+    }
+
+    textarea.field-control {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .quick-android-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .chip-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--subcard-border);
+      background: var(--subcard-bg);
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip-btn:hover, .chip-btn.active {
+      border-color: var(--accent-jade);
+      color: var(--accent-jade);
+      background: rgba(16, 185, 129, 0.16);
+    }
+
+    .form-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 13px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(167, 243, 208, 0.52);
+      background: linear-gradient(135deg, #047857 0%, #10b981 48%, #34d399 100%);
+      color: #01140e;
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow:
+        0 14px 30px -6px rgba(5, 150, 105, 0.65),
+        inset 0 1.5px 1px rgba(236, 253, 245, 0.68);
+      transition: transform 0.25s var(--ease-luxe), box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow:
+        0 18px 36px -6px rgba(16, 185, 129, 0.74),
+        inset 0 1.5px 1px rgba(236, 253, 245, 0.85);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 52px;
+      padding: 13px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--subcard-border);
+      background: var(--subcard-bg);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.25s var(--ease-luxe);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-jade);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    /* Generated Report Preview Panel */
+    .report-preview-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background: var(--subcard-bg);
+      border: 1px solid var(--subcard-border);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      animation: cardRise 0.45s var(--ease-luxe) forwards;
+    }
+
+    .report-preview-box.visible {
+      display: flex;
+    }
+
+    .preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--champagne);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .preview-code {
+      margin: 0;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(1, 10, 8, 0.72);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      color: var(--platinum);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    html[data-theme="light"] .preview-code {
+      background: rgba(236, 253, 245, 0.92);
+      color: #042f24;
+    }
+
+    .preview-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-telegram-direct {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid rgba(236, 253, 245, 0.34);
+      box-shadow: 0 8px 22px -6px rgba(5, 150, 105, 0.65);
+      transition: transform 0.25s var(--ease-luxe), filter 0.2s ease;
+    }
+
+    .btn-telegram-direct:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    /* ==========================================================================
+       8. FOOTER CARD
+       ========================================================================== */
+    .footer-card {
+      padding: 24px 22px 22px;
+      text-align: center;
+    }
+
+    .footer-circuit {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 76px;
+      pointer-events: none;
+      opacity: 0.58;
+      z-index: 1;
+    }
+
+    .footer-brand {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--platinum);
+    }
+
+    .footer-desc {
+      margin: 0 auto 16px;
+      max-width: 420px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .footer-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 16px;
+      margin-bottom: 16px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--subcard-bg);
+      border: 1px solid var(--subcard-border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .copyright-text {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .btn-scroll-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--subcard-border);
+      background: var(--subcard-bg);
+      color: var(--accent-jade);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: transform 0.25s var(--ease-luxe), border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-scroll-top:hover {
+      border-color: var(--accent-jade);
+      transform: translateY(-2px);
+    }
+
+    .btn-scroll-top:active {
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       9. FLOATING TOAST NOTIFICATION
+       ========================================================================== */
+    .luxe-toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 24px);
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 28px);
+      padding: 12px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(3, 24, 18, 0.94);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      color: #ecfdf5;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.7),
+        0 0 24px rgba(16, 185, 129, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 0.32s var(--ease-luxe),
+        transform 0.36s var(--ease-luxe);
+    }
+
+    html[data-theme="light"] .luxe-toast {
+      background: rgba(255, 255, 255, 0.95);
+      color: #042f24;
+      border-color: rgba(5, 150, 105, 0.44);
+      box-shadow: 0 16px 34px rgba(4, 47, 36, 0.18);
+    }
+
+    .luxe-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ==========================================================================
+       10. SMALL SCREEN ADAPTATION (<= 380px)
+       ========================================================================== */
+    @media (max-width: 380px) {
+      body {
+        padding:
+          max(10px, env(safe-area-inset-top))
+          max(10px, env(safe-area-inset-right))
+          max(22px, env(safe-area-inset-bottom))
+          max(10px, env(safe-area-inset-left));
+      }
+
+      .app-shell {
+        gap: 14px;
+      }
+
+      .luxe-card {
+        border-radius: 26px;
+      }
+
+      .topbar {
+        padding: 8px 10px 8px 13px;
+      }
+
+      .verified-badge {
+        font-size: 0.64rem;
+        letter-spacing: 0.05em;
+        gap: 6px;
+      }
+
+      .theme-toggle {
+        padding: 6px 10px;
+        font-size: 0.72rem;
+      }
+
+      .hero-card,
+      .report-card,
+      .footer-card {
+        padding: 18px 15px 20px;
+      }
+
+      .logo-pedestal {
+        width: 142px;
+        height: 142px;
+      }
+
+      .crystal-core {
+        width: 116px;
+        height: 116px;
+      }
+
+      #brandLogoCanvas,
+      #brandLogoFallback {
+        width: 108px;
+        height: 108px;
+      }
+
+      .hero-title {
+        font-size: 1.04rem;
+      }
+
+      .hero-subtitle-pill {
+        font-size: 0.78rem;
+        padding: 7px 12px;
+      }
+
+      .field-row,
+      .form-actions,
+      .preview-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       DYNAMIC EMERALD LUXURY STAGE & 3D ANDROID CANVAS
+       ======================================================================== -->
+  <div class="luxury-stage" aria-hidden="true">
+    <div class="aurora-mesh"></div>
+    <div class="tech-grid"></div>
+    <div class="liquid-blob blob-alpha"></div>
+    <div class="liquid-blob blob-beta"></div>
+    <div class="liquid-blob blob-gamma"></div>
+    <div id="android3dStage"></div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN MOBILE-FIRST APPLICATION SHELL
+       ======================================================================== -->
+  <div class="app-shell" id="topAnchor">
+    <!-- FLOATING TOPBAR -->
+    <header class="luxe-card topbar">
+      <div class="card-inner topbar-inner">
+        <div class="verified-badge">
+          <span class="led-dot" aria-hidden="true"></span>
+          <span>𝗔𝗣𝗣 𝗕𝗨𝗚 𝗥𝗘𝗣𝗢𝗥𝗧</span>
+        </div>
+
+        <button
+          type="button"
+          class="theme-toggle ripple-host"
+          id="themeToggleBtn"
+          aria-label="Chuyển đổi giao diện Sáng và Tối"
+          aria-pressed="false"
+        >
+          <svg id="themeIconSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span id="themeToggleLabel">Light Mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main style="display: flex; flex-direction: column; gap: 20px;">
+      <!-- HERO / BRAND SECTION -->
+      <section class="luxe-card hero-card" aria-labelledby="heroBrandTitle">
+        <!-- Microchip Matrix SVG -->
+        <svg class="microchip-svg" viewBox="0 0 460 112" fill="none" aria-hidden="true">
+          <path class="circuit-trace" d="M24 18 H118 L142 42 H186" />
+          <path class="circuit-trace alt" d="M436 18 H342 L318 42 H274" />
+          <path class="circuit-trace" d="M56 68 H134 L154 88 H192" />
+          <path class="circuit-trace alt" d="M404 68 H326 L306 88 H268" />
+          <path class="circuit-trace" d="M172 10 V30 L188 46" />
+          <path class="circuit-trace alt" d="M288 10 V30 L272 46" />
+          <circle class="circuit-pad" cx="24" cy="18" r="2.6" />
+          <circle class="circuit-pad" cx="436" cy="18" r="2.6" />
+          <circle class="circuit-pad" cx="56" cy="68" r="2.6" />
+          <circle class="circuit-pad" cx="404" cy="68" r="2.6" />
+          <circle class="circuit-pad" cx="172" cy="10" r="2.4" />
+          <circle class="circuit-pad" cx="288" cy="10" r="2.4" />
+        </svg>
+
+        <div class="card-inner">
+          <!-- 160px Circular Logo Pedestal -->
+          <div class="logo-pedestal">
+            <div class="orbit-ring" aria-hidden="true"></div>
+            <div class="prism-ring" aria-hidden="true"></div>
+            <div class="crystal-core">
+              <canvas
+                id="brandLogoCanvas"
+                width="248"
+                height="248"
+                role="img"
+                aria-label="Logo Share App Mod - Viet Hoa App Android VN"
+              ></canvas>
+              <img
+                id="brandLogoFallback"
+                src="https://lh3.googleusercontent.com/pw/AP1GczMDary6UTr0959o1yQGc6UFQkQ8uX8WcCMuG3bgm8Y1ohGLbhp6OEwpmThGOv4Sg_utDAFb7CNQpOO4lzklpyz90a5Pb4vVjdfPTIn-2w20BvoeKP372V0gMMW1T2NeQTlVMsC8zAUoaCyxZEtEwDW7=w720-h720-s-no-gm?authuser=0"
+                alt="Logo Share App Mod - Viet Hoa App Android VN"
+                width="124"
+                height="124"
+                loading="eager"
+              />
+            </div>
+            <div class="verify-seal" title="Kênh xác minh chính thức" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <h1 class="hero-title" id="heroBrandTitle">
+            BÁO CÁO LỖI APP
+          </h1>
+
+          <div class="hero-subtitle-pill">
+            <span class="led-dot" aria-hidden="true"></span>
+            <span>Tham gia kênh chính thức của chúng tôi</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BUG REPORT FORM SECTION -->
+      <section class="luxe-card report-card" aria-labelledby="bugReportHeading">
+        <div class="card-inner">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span>HỆ THỐNG TIẾP NHẬN KỸ THUẬT</span>
+              </div>
+              <h2 class="section-title" id="bugReportHeading">Báo lỗi ứng dụng</h2>
+              <p class="section-desc">Điền thông tin chi tiết bên dưới để đội ngũ Modder kiểm tra và cập nhật bản vá nhanh nhất.</p>
+            </div>
+            <span class="priority-chip">Ưu tiên xử lý</span>
+          </div>
+
+          <form class="bug-form" id="bugReportForm" novalidate>
+            <!-- Tên ứng dụng (Bắt buộc) -->
+            <div class="field-group">
+              <label class="field-label" for="appNameInput">
+                <span>Tên ứng dụng <span class="req-star" aria-hidden="true">*</span></span>
+                <span class="opt-tag">Bắt buộc</span>
+              </label>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="appNameInput"
+                  name="appName"
+                  class="field-control"
+                  placeholder="Ví dụ: CapCut Pro, Spotify, Youtube Morphe..."
+                  required
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <!-- Phiên bản ứng dụng (Không bắt buộc) -->
+            <div class="field-group">
+              <label class="field-label" for="appVersionInput">
+                <span>Phiên bản ứng dụng</span>
+                <span class="opt-tag">Không bắt buộc nếu không biết</span>
+              </label>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="appVersionInput"
+                  name="appVersion"
+                  class="field-control"
+                  placeholder="Ví dụ: v12.4.0 hoặc để trống nếu không rõ"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <!-- Loại lỗi (Select) -->
+            <div class="field-group">
+              <label class="field-label" for="bugTypeSelect">
+                <span>Loại lỗi <span class="req-star" aria-hidden="true">*</span></span>
+                <span class="opt-tag">Chọn nhóm sự cố</span>
+              </label>
+              <div class="input-wrap">
+                <select id="bugTypeSelect" name="bugType" class="field-control" required>
+                  <option value="Không mở được ứng dụng">Không mở được ứng dụng</option>
+                  <option value="Ứng dụng bị văng / tự thoát">Ứng dụng bị văng / tự thoát</option>
+                  <option value="Lỗi đăng nhập">Lỗi đăng nhập</option>
+                  <option value="Lỗi tính năng">Lỗi tính năng</option>
+                  <option value="Lỗi giao diện">Lỗi giao diện</option>
+                  <option value="Lỗi cài đặt / cập nhật">Lỗi cài đặt / cập nhật</option>
+                  <option value="Lỗi tương thích thiết bị">Lỗi tương thích thiết bị</option>
+                  <option value="Khác">Khác</option>
+                </select>
+                <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Thiết bị & Phiên bản Android -->
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="deviceModelInput">
+                  <span>Thiết bị đang sử dụng</span>
+                </label>
+                <div class="input-wrap">
+                  <input
+                    type="text"
+                    id="deviceModelInput"
+                    name="deviceModel"
+                    class="field-control"
+                    placeholder="Samsung Galaxy A…, Xiaomi…, OPPO…"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="androidVersionInput">
+                  <span>Phiên bản Android</span>
+                </label>
+                <div class="input-wrap">
+                  <input
+                    type="text"
+                    id="androidVersionInput"
+                    name="androidVersion"
+                    class="field-control"
+                    placeholder="Android 12, Android 13…"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Chọn nhanh phiên bản Android trên mobile -->
+            <div class="quick-android-chips" role="group" aria-label="Chọn nhanh phiên bản Android">
+              <button type="button" class="chip-btn ripple-host" data-android="Android 11">Android 11</button>
+              <button type="button" class="chip-btn ripple-host" data-android="Android 12">Android 12</button>
+              <button type="button" class="chip-btn ripple-host" data-android="Android 13">Android 13</button>
+              <button type="button" class="chip-btn ripple-host" data-android="Android 14">Android 14</button>
+              <button type="button" class="chip-btn ripple-host" data-android="Android 15">Android 15</button>
+            </div>
+
+            <!-- Mô tả chi tiết bổ sung -->
+            <div class="field-group">
+              <label class="field-label" for="bugNotesInput">
+                <span>Mô tả chi tiết lỗi</span>
+                <span class="opt-tag">Khuyên dùng</span>
+              </label>
+              <textarea
+                id="bugNotesInput"
+                name="bugNotes"
+                class="field-control"
+                placeholder="Mô tả thao tác dẫn đến lỗi hoặc thông báo hiển thị trên màn hình..."
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary ripple-host" id="submitReportBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+                <span>Tạo &amp; Sao chép báo cáo</span>
+              </button>
+
+              <button type="button" class="btn-secondary ripple-host" id="resetReportBtn" title="Xóa dữ liệu đã nhập">
+                <span>Làm mới</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Generated Report Output Box -->
+          <div class="report-preview-box" id="reportPreviewBox" aria-live="polite">
+            <div class="preview-head">
+              <span>Mẫu báo cáo chuẩn đã sẵn sàng</span>
+              <span>#BAOCAOLOI</span>
+            </div>
+            <pre class="preview-code" id="reportPreviewText"></pre>
+            <div class="preview-actions">
+              <button type="button" class="btn-secondary ripple-host" id="copyAgainBtn" style="min-height: 44px;">
+                <span>Sao chép lại</span>
+              </button>
+              <a
+                href="https://t.me/share/url?url=https%3A%2F%2Fshareappmodviethoaappandroidvietnam.github.io%2FJoin-Telegram%2F"
+                id="sendTelegramLink"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-telegram-direct ripple-host"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                <span>Gửi qua Telegram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER CARD -->
+    <footer class="luxe-card footer-card">
+      <svg class="footer-circuit" viewBox="0 0 460 76" fill="none" aria-hidden="true">
+        <path class="circuit-trace" d="M18 58 H112 L136 34 H196" />
+        <path class="circuit-trace alt" d="M442 58 H348 L324 34 H264" />
+        <circle class="circuit-pad" cx="18" cy="58" r="2.4" />
+        <circle class="circuit-pad" cx="442" cy="58" r="2.4" />
+      </svg>
+
+      <div class="card-inner">
+        <p class="footer-brand">🇻🇳 Share App Mod - Viet Hoa App Android VN 🇻🇳</p>
+        <p class="footer-desc">
+          Cộng đồng Việt Hóa ứng dụng &amp; Mod Android cao cấp — Kết nối đam mê công nghệ, bảo mật &amp; tối ưu trải nghiệm di động Việt Nam.
+        </p>
+
+        <div class="footer-status-row">
+          <span class="status-pill">
+            <span class="led-dot emerald" aria-hidden="true"></span>
+            <span>Hệ thống trực tuyến</span>
+          </span>
+          <span class="copyright-text">© <span id="currentYear">𝟮𝟬𝟮𝟲</span> <a href= " https://shareappmodviethoaappandroidvietnam.github.io/Join-Telegram/"</a> 🇻🇳 𝗦𝗵𝗮𝗿𝗲 𝗔𝗽𝗽 𝗠𝗼𝗱 - 𝗩𝗶𝗲𝘁 𝗛𝗼𝗮 𝗔𝗽𝗽 𝗔𝗻𝗱𝗿𝗼𝗶𝗱 𝗩𝗡 🇻🇳</span>
+        </div>
+
+        <button type="button" class="btn-scroll-top ripple-host" id="scrollTopBtn" aria-label="Cuộn mượt lên đầu trang">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+          <span>Lên đầu trang</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- FLOATING TOAST -->
+  <div class="luxe-toast" id="luxeToast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="led-dot" aria-hidden="true"></span>
+    <span id="luxeToastMsg">Thông báo</span>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         1. SAFE STORAGE & EMERALD THEME CONTROLLER
+         ====================================================================== */
+      const THEME_KEY = "sam_vn_luxury_theme";
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const themeToggleLabel = document.getElementById("themeToggleLabel");
+      const themeIconSvg = document.getElementById("themeIconSvg");
+      const metaThemeColor = document.getElementById("metaThemeColor");
+
+      function getStoredTheme() {
+        try {
+          const saved = localStorage.getItem(THEME_KEY);
+          return saved === "light" || saved === "dark" ? saved : "dark";
+        } catch (err) {
+          return "dark";
+        }
+      }
+
+      function saveTheme(mode) {
+        try {
+          localStorage.setItem(THEME_KEY, mode);
+        } catch (err) {
+          /* Ignore storage restrictions */
+        }
+      }
+
+      function applyTheme(mode, notify3D) {
+        const activeMode = mode === "light" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", activeMode);
+
+        if (metaThemeColor) {
+          metaThemeColor.setAttribute("content", activeMode === "light" ? "#d8f5eb" : "#03120e");
+        }
+
+        if (themeToggleBtn) {
+          themeToggleBtn.setAttribute("aria-pressed", activeMode === "light" ? "true" : "false");
+        }
+
+        if (themeToggleLabel && themeIconSvg) {
+          if (activeMode === "light") {
+            themeToggleLabel.textContent = "Dark Mode";
+            themeIconSvg.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+          } else {
+            themeToggleLabel.textContent = "Light Mode";
+            themeIconSvg.innerHTML =
+              '<circle cx="12" cy="12" r="4"></circle>' +
+              '<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+          }
+        }
+
+        if (notify3D && typeof window.__updateAndroid3DTheme === "function") {
+          window.__updateAndroid3DTheme(activeMode);
+        }
+      }
+
+      const initialTheme = getStoredTheme();
+      applyTheme(initialTheme, false);
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", function () {
+          const current = htmlEl.getAttribute("data-theme") === "light" ? "light" : "dark";
+          const next = current === "dark" ? "light" : "dark";
+          applyTheme(next, true);
+          saveTheme(next);
+          showToast(next === "light" ? "Đã chuyển sang Light Mode" : "Đã chuyển sang Dark Mode");
+        });
+      }
+
+      /* ======================================================================
+         2. FLOATING TOAST SYSTEM
+         ====================================================================== */
+      const toastEl = document.getElementById("luxeToast");
+      const toastMsgEl = document.getElementById("luxeToastMsg");
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl || !toastMsgEl) return;
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+          toastTimer = null;
+        }
+        toastMsgEl.textContent = message;
+        toastEl.classList.add("show");
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+          toastTimer = null;
+        }, 2700);
+      }
+
+      /* ======================================================================
+         3. LIQUID RIPPLE & CARD SPOTLIGHT REFRACTION
+         ====================================================================== */
+      document.addEventListener("pointerdown", function (e) {
+        const host = e.target.closest(".ripple-host");
+        if (!host) return;
+        const rect = host.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height) * 2.1;
+        const wave = document.createElement("span");
+        wave.className = "liquid-ripple";
+        wave.style.width = size + "px";
+        wave.style.height = size + "px";
+        wave.style.left = (e.clientX - rect.left) + "px";
+        wave.style.top = (e.clientY - rect.top) + "px";
+        host.appendChild(wave);
+        setTimeout(function () {
+          if (wave.parentNode) wave.parentNode.removeChild(wave);
+        }, 680);
+      });
+
+      const luxeCards = document.querySelectorAll(".luxe-card");
+      function updateSpotlight(clientX, clientY) {
+        luxeCards.forEach(function (card) {
+          const rect = card.getBoundingClientRect();
+          if (
+            clientY >= rect.top - 80 &&
+            clientY <= rect.bottom + 80 &&
+            clientX >= rect.left - 80 &&
+            clientX <= rect.right + 80
+          ) {
+            card.style.setProperty("--mx", (clientX - rect.left) + "px");
+            card.style.setProperty("--my", (clientY - rect.top) + "px");
+          }
+        });
+      }
+
+      window.addEventListener("pointermove", function (e) {
+        updateSpotlight(e.clientX, e.clientY);
+      }, { passive: true });
+
+      window.addEventListener("touchmove", function (e) {
+        if (e.touches && e.touches.length > 0) {
+          updateSpotlight(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      /* ======================================================================
+         4. LOGO CANVAS BLACK-BACKGROUND REMOVAL & FALLBACK
+         ====================================================================== */
+      (function initBrandLogo() {
+        const LOGO_URL =
+          "https://lh3.googleusercontent.com/pw/AP1GczMDary6UTr0959o1yQGc6UFQkQ8uX8WcCMuG3bgm8Y1ohGLbhp6OEwpmThGOv4Sg_utDAFb7CNQpOO4lzklpyz90a5Pb4vVjdfPTIn-2w20BvoeKP372V0gMMW1T2NeQTlVMsC8zAUoaCyxZEtEwDW7=w720-h720-s-no-gm?authuser=0";
+        const canvas = document.getElementById("brandLogoCanvas");
+        const fallbackImg = document.getElementById("brandLogoFallback");
+        if (!canvas || !fallbackImg) return;
+
+        function activateFallback() {
+          canvas.style.display = "none";
+          fallbackImg.style.display = "block";
+        }
+
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        if (!ctx) {
+          activateFallback();
+          return;
+        }
+
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = function () {
+          try {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const imageData = ctx.getImageData(0, 0, w, h);
+            const data = imageData.data;
+            const cx = w * 0.5;
+            const cy = h * 0.5;
+            const maxRadius = Math.min(cx, cy) * 0.95;
+            const maxRadiusSq = maxRadius * maxRadius;
+
+            for (let y = 0; y < h; y++) {
+              const dy = y - cy;
+              for (let x = 0; x < w; x++) {
+                const dx = x - cx;
+                const idx = (y * w + x) * 4;
+                const distSq = dx * dx + dy * dy;
+
+                if (distSq > maxRadiusSq) {
+                  data[idx + 3] = 0;
+                  continue;
+                }
+
+                const r = data[idx];
+                const g = data[idx + 1];
+                const b = data[idx + 2];
+                const energy = 0.299 * r + 0.587 * g + 0.114 * b;
+
+                if (energy < 16) {
+                  data[idx + 3] = 0;
+                } else if (energy < 42) {
+                  const factor = (energy - 16) / (42 - 16);
+                  data[idx + 3] = Math.round(data[idx + 3] * factor);
+                }
+              }
+            }
+
+            ctx.putImageData(imageData, 0, 0);
+          } catch (corsErr) {
+            activateFallback();
+          }
+        };
+
+        img.onerror = function () {
+          activateFallback();
+        };
+
+        img.src = LOGO_URL;
+      })();
+
+      /* ======================================================================
+         5. BUG REPORT FORM INTERACTIONS & CLIPBOARD EXPORT
+         ====================================================================== */
+      const bugForm = document.getElementById("bugReportForm");
+      const appNameInput = document.getElementById("appNameInput");
+      const appVersionInput = document.getElementById("appVersionInput");
+      const bugTypeSelect = document.getElementById("bugTypeSelect");
+      const deviceModelInput = document.getElementById("deviceModelInput");
+      const androidVersionInput = document.getElementById("androidVersionInput");
+      const bugNotesInput = document.getElementById("bugNotesInput");
+      const resetReportBtn = document.getElementById("resetReportBtn");
+      const reportPreviewBox = document.getElementById("reportPreviewBox");
+      const reportPreviewText = document.getElementById("reportPreviewText");
+      const copyAgainBtn = document.getElementById("copyAgainBtn");
+      const sendTelegramLink = document.getElementById("sendTelegramLink");
+      const androidChips = document.querySelectorAll(".chip-btn[data-android]");
+
+      let lastGeneratedReport = "";
+
+      androidChips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          androidChips.forEach(function (c) { c.classList.remove("active"); });
+          chip.classList.add("active");
+          if (androidVersionInput) {
+            androidVersionInput.value = chip.getAttribute("data-android") || "";
+          }
+        });
+      });
+
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            fallbackCopy(text);
+          });
+        }
+        fallbackCopy(text);
+        return Promise.resolve();
+      }
+
+      function fallbackCopy(text) {
+        const tempArea = document.createElement("textarea");
+        tempArea.value = text;
+        tempArea.style.position = "fixed";
+        tempArea.style.opacity = "0";
+        document.body.appendChild(tempArea);
+        tempArea.focus();
+        tempArea.select();
+        try {
+          document.execCommand("copy");
+        } catch (err) {
+          /* Ignore */
+        }
+        document.body.removeChild(tempArea);
+      }
+
+      if (bugForm) {
+        bugForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const appName = appNameInput.value.trim();
+
+          if (!appName) {
+            appNameInput.classList.add("is-invalid");
+            appNameInput.focus();
+            showToast("Vui lòng nhập Tên ứng dụng bị lỗi!");
+            return;
+          }
+          appNameInput.classList.remove("is-invalid");
+
+          const appVer = appVersionInput.value.trim() || "Không rõ";
+          const bugType = bugTypeSelect.value;
+          const device = deviceModelInput.value.trim() || "Chưa cung cấp";
+          const androidVer = androidVersionInput.value.trim() || "Chưa cung cấp";
+          const notes = bugNotesInput.value.trim();
+
+          const lines = [
+            "🛠 BÁO CÁO LỖI ỨNG DỤNG - SHARE APP MOD VN",
+            "• Ứng dụng: " + appName,
+            "• Phiên bản App: " + appVer,
+            "• Loại lỗi: " + bugType,
+            "• Thiết bị: " + device,
+            "• Hệ điều hành: " + androidVer
+          ];
+
+          if (notes) {
+            lines.push("• Chi tiết lỗi: " + notes);
+          }
+
+          lastGeneratedReport = lines.join("\n");
+          reportPreviewText.textContent = lastGeneratedReport;
+          reportPreviewBox.classList.add("visible");
+
+          if (sendTelegramLink) {
+            const shareUrl =
+              "https://t.me/share/url?url=" +
+              encodeURIComponent("https://shareappmodviethoaappandroidvietnam.github.io/Join-Telegram/") +
+              "&text=" +
+              encodeURIComponent(lastGeneratedReport);
+            sendTelegramLink.setAttribute("href", shareUrl);
+          }
+
+          copyTextToClipboard(lastGeneratedReport).then(function () {
+            showToast("Đã tạo & sao chép báo cáo lỗi vào bộ nhớ tạm!");
+          });
+        });
+
+        appNameInput.addEventListener("input", function () {
+          if (appNameInput.value.trim()) {
+            appNameInput.classList.remove("is-invalid");
+          }
+        });
+      }
+
+      if (copyAgainBtn) {
+        copyAgainBtn.addEventListener("click", function () {
+          if (!lastGeneratedReport) return;
+          copyTextToClipboard(lastGeneratedReport).then(function () {
+            showToast("Đã sao chép lại nội dung báo cáo!");
+          });
+        });
+      }
+
+      if (resetReportBtn && bugForm) {
+        resetReportBtn.addEventListener("click", function () {
+          bugForm.reset();
+          appNameInput.classList.remove("is-invalid");
+          androidChips.forEach(function (c) { c.classList.remove("active"); });
+          reportPreviewBox.classList.remove("visible");
+          lastGeneratedReport = "";
+          showToast("Đã làm mới biểu mẫu báo cáo");
+        });
+      }
+
+      /* ======================================================================
+         6. FOOTER YEAR & SCROLL TO TOP
+         ====================================================================== */
+      const currentYearEl = document.getElementById("currentYear");
+      if (currentYearEl) {
+        currentYearEl.textContent = String(new Date().getFullYear());
+      }
+
+      const scrollTopBtn = document.getElementById("scrollTopBtn");
+      if (scrollTopBtn) {
+        scrollTopBtn.addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      /* ======================================================================
+         7. THREE.JS 3D EMERALD SILICON & QUANTUM ARCHITECTURE CORE
+         ====================================================================== */
+      window.addEventListener("load", function () {
+        const container = document.getElementById("android3dStage");
+        if (!container || typeof THREE === "undefined") return;
+
+        let renderer, scene, camera;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            alpha: true,
+            antialias: true,
+            powerPreference: "high-performance"
+          });
+        } catch (webglErr) {
+          return;
+        }
+
+        const isMobile = window.innerWidth <= 640;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.32;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        container.appendChild(renderer.domElement);
+
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0.35, isMobile ? 11.2 : 9.6);
+
+        // Procedural Equirectangular Emerald Studio Reflection Map (512x256)
+        function createStudioEnvMap() {
+          const envCanvas = document.createElement("canvas");
+          envCanvas.width = 512;
+          envCanvas.height = 256;
+          const ectx = envCanvas.getContext("2d");
+
+          const grad = ectx.createLinearGradient(0, 0, 512, 256);
+          grad.addColorStop(0.0, "#020e0a");
+          grad.addColorStop(0.28, "#064e3b");
+          grad.addColorStop(0.52, "#d1fae5");
+          grad.addColorStop(0.76, "#059669");
+          grad.addColorStop(1.0, "#03140f");
+          ectx.fillStyle = grad;
+          ectx.fillRect(0, 0, 512, 256);
+
+          // Studio softbox reflection strips (platinum mint, emerald, champagne gold)
+          ectx.fillStyle = "rgba(236, 253, 245, 0.88)";
+          ectx.fillRect(42, 28, 150, 22);
+          ectx.fillStyle = "rgba(52, 211, 153, 0.84)";
+          ectx.fillRect(240, 62, 190, 18);
+          ectx.fillStyle = "rgba(246, 224, 181, 0.78)";
+          ectx.fillRect(96, 174, 210, 16);
+
+          const tex = new THREE.CanvasTexture(envCanvas);
+          tex.mapping = THREE.EquirectangularReflectionMapping;
+          tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+
+        const studioEnv = createStudioEnvMap();
+        scene.environment = studioEnv;
+
+        // Three-Point Emerald & Champagne Studio Lighting
+        const ambientLight = new THREE.AmbientLight(0x6ee7b7, 0.88);
+        scene.add(ambientLight);
+
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.48);
+        keyLight.position.set(5, 7, 6);
+        scene.add(keyLight);
+
+        const emeraldRimLight = new THREE.PointLight(0x10b981, 2.4, 28);
+        emeraldRimLight.position.set(-5.5, 2.5, 4.5);
+        scene.add(emeraldRimLight);
+
+        const champagneRimLight = new THREE.PointLight(0xf6e0b5, 1.8, 26);
+        champagneRimLight.position.set(5.5, -2.5, -3.5);
+        scene.add(champagneRimLight);
+
+        // Shared Emerald Luxury PBR Materials
+        const obsidianEmeraldMat = new THREE.MeshPhysicalMaterial({
+          color: 0x04241c,
+          metalness: 0.92,
+          roughness: 0.14,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.06
+        });
+
+        const liquidEmeraldCrystalMat = new THREE.MeshPhysicalMaterial({
+          color: 0x34d399,
+          metalness: 0.14,
+          roughness: 0.07,
+          transparent: true,
+          opacity: 0.48,
+          clearcoat: 1.0
+        });
+
+        const platinumGoldMat = new THREE.MeshStandardMaterial({
+          color: 0xe6f4ef,
+          metalness: 0.95,
+          roughness: 0.16
+        });
+
+        const emeraldLedMat = new THREE.MeshStandardMaterial({
+          color: 0x34d399,
+          emissive: 0x10b981,
+          emissiveIntensity: 1.55,
+          roughness: 0.18
+        });
+
+        const holoWireMat = new THREE.MeshBasicMaterial({
+          color: 0x34d399,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.26
+        });
+
+        // Theme Sync Hook for 3D Materials
+        window.__updateAndroid3DTheme = function (mode) {
+          if (mode === "light") {
+            obsidianEmeraldMat.color.setHex(0x064e3b);
+            liquidEmeraldCrystalMat.color.setHex(0x059669);
+            liquidEmeraldCrystalMat.opacity = 0.36;
+            emeraldLedMat.color.setHex(0x059669);
+            emeraldLedMat.emissive.setHex(0x047857);
+            holoWireMat.color.setHex(0x059669);
+            holoWireMat.opacity = 0.22;
+            ambientLight.intensity = 1.18;
+          } else {
+            obsidianEmeraldMat.color.setHex(0x04241c);
+            liquidEmeraldCrystalMat.color.setHex(0x34d399);
+            liquidEmeraldCrystalMat.opacity = 0.48;
+            emeraldLedMat.color.setHex(0x34d399);
+            emeraldLedMat.emissive.setHex(0x10b981);
+            holoWireMat.color.setHex(0x34d399);
+            holoWireMat.opacity = 0.26;
+            ambientLight.intensity = 0.88;
+          }
+        };
+
+        // Central Silicon & Quantum Architecture Core
+        const coreRoot = new THREE.Group();
+        scene.add(coreRoot);
+
+        // Octagonal Silicon Wafer Disc
+        const waferGeo = new THREE.CylinderGeometry(1.45, 1.45, 0.24, 8);
+        const waferMesh = new THREE.Mesh(waferGeo, obsidianEmeraldMat);
+        waferMesh.rotation.x = Math.PI * 0.22;
+        coreRoot.add(waferMesh);
+
+        // Inner Emerald Crystal Nucleus
+        const crystalGeo = new THREE.OctahedronGeometry(0.92, 0);
+        const crystalMesh = new THREE.Mesh(crystalGeo, liquidEmeraldCrystalMat);
+        coreRoot.add(crystalMesh);
+
+        // Holographic Icosahedron Cage
+        const holoGeo = new THREE.IcosahedronGeometry(1.75, 1);
+        const holoMesh = new THREE.Mesh(holoGeo, holoWireMat);
+        coreRoot.add(holoMesh);
+
+        // Outer, Middle, Inner Gyroscopic Rings
+        const outerGyro = new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.038, 14, 72), platinumGoldMat);
+        const midGyro = new THREE.Mesh(new THREE.TorusGeometry(2.12, 0.032, 12, 64), emeraldLedMat);
+        const innerGyro = new THREE.Mesh(new THREE.TorusGeometry(1.68, 0.028, 12, 56), obsidianEmeraldMat);
+
+        outerGyro.rotation.set(0.6, 0.2, 0);
+        midGyro.rotation.set(-0.5, 0.7, 0.2);
+        innerGyro.rotation.set(0.3, -0.6, 0.4);
+        coreRoot.add(outerGyro, midGyro, innerGyro);
+
+        // Procedural 3D Android Mascot Builder (Shared Geometries & Materials)
+        const headGeo = new THREE.SphereGeometry(0.28, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.5);
+        const bodyGeo = new THREE.CylinderGeometry(0.28, 0.28, 0.34, 20);
+        const limbGeo = new THREE.CylinderGeometry(0.055, 0.055, 0.24, 10);
+        const antennaGeo = new THREE.CylinderGeometry(0.016, 0.016, 0.16, 8);
+        const eyeGeo = new THREE.SphereGeometry(0.028, 8, 8);
+
+        function createAndroidMascot() {
+          const bot = new THREE.Group();
+
+          const head = new THREE.Mesh(headGeo, platinumGoldMat);
+          head.position.y = 0.19;
+          bot.add(head);
+
+          const body = new THREE.Mesh(bodyGeo, obsidianEmeraldMat);
+          body.position.y = 0.0;
+          bot.add(body);
+
+          // Glowing Emerald Visor Eyes
+          const leftEye = new THREE.Mesh(eyeGeo, emeraldLedMat);
+          leftEye.position.set(-0.1, 0.29, 0.24);
+          const rightEye = new THREE.Mesh(eyeGeo, emeraldLedMat);
+          rightEye.position.set(0.1, 0.29, 0.24);
+          bot.add(leftEye, rightEye);
+
+          // Dual Antennas
+          const leftAnt = new THREE.Mesh(antennaGeo, emeraldLedMat);
+          leftAnt.position.set(-0.13, 0.46, 0);
+          leftAnt.rotation.z = 0.42;
+          const rightAnt = new THREE.Mesh(antennaGeo, emeraldLedMat);
+          rightAnt.position.set(0.13, 0.46, 0);
+          rightAnt.rotation.z = -0.42;
+          bot.add(leftAnt, rightAnt);
+
+          // Arms & Legs
+          const leftArm = new THREE.Mesh(limbGeo, platinumGoldMat);
+          leftArm.position.set(-0.36, 0.02, 0);
+          const rightArm = new THREE.Mesh(limbGeo, platinumGoldMat);
+          rightArm.position.set(0.36, 0.02, 0);
+          const leftLeg = new THREE.Mesh(limbGeo, platinumGoldMat);
+          leftLeg.position.set(-0.11, -0.26, 0);
+          const rightLeg = new THREE.Mesh(limbGeo, platinumGoldMat);
+          rightLeg.position.set(0.11, -0.26, 0);
+          bot.add(leftArm, rightArm, leftLeg, rightLeg);
+
+          return bot;
+        }
+
+        const mascots = [];
+        const mascotCount = isMobile ? 3 : 4;
+        for (let i = 0; i < mascotCount; i++) {
+          const m = createAndroidMascot();
+          const angle = (i / mascotCount) * Math.PI * 2;
+          const radius = isMobile ? 3.25 : 3.6;
+          m.position.set(Math.cos(angle) * radius, (i % 2 === 0 ? 0.65 : -0.65), Math.sin(angle) * radius * 0.65);
+          m.scale.setScalar(0.88);
+          coreRoot.add(m);
+          mascots.push({ mesh: m, baseAngle: angle, radius: radius, phase: i * 1.4 });
+        }
+
+        // Bokeh / Quantum Emerald Data Particles
+        const particleCount = isMobile ? 64 : 110;
+        const posArray = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+          posArray[i * 3] = (Math.random() - 0.5) * 14;
+          posArray[i * 3 + 1] = (Math.random() - 0.5) * 14;
+          posArray[i * 3 + 2] = (Math.random() - 0.5) * 8 - 1;
+        }
+
+        const particleGeo = new THREE.BufferGeometry();
+        particleGeo.setAttribute("position", new THREE.BufferAttribute(posArray, 3));
+        const particleMat = new THREE.PointsMaterial({
+          color: 0x34d399,
+          size: 0.068,
+          transparent: true,
+          opacity: 0.72
+        });
+        const particleField = new THREE.Points(particleGeo, particleMat);
+        scene.add(particleField);
+
+        // Apply saved theme to 3D scene immediately
+        window.__updateAndroid3DTheme(getStoredTheme());
+
+        // Pointer & Scroll Parallax
+        let targetRotX = 0;
+        let targetRotY = 0;
+        window.addEventListener("pointermove", function (e) {
+          const nx = (e.clientX / window.innerWidth) * 2 - 1;
+          const ny = (e.clientY / window.innerHeight) * 2 - 1;
+          targetRotY = nx * 0.32;
+          targetRotX = ny * 0.22;
+        }, { passive: true });
+
+        // Resize Handler
+        window.addEventListener("resize", function () {
+          if (!renderer || !camera) return;
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          camera.aspect = w / h;
+          camera.position.z = w <= 640 ? 11.2 : 9.6;
+          camera.updateProjectionMatrix();
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(w, h);
+        }, { passive: true });
+
+        // 60fps Animation Loop
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const elapsed = clock.getElapsedTime();
+          const scrollOffset = (window.scrollY || 0) * 0.0014;
+
+          coreRoot.rotation.y += (targetRotY + elapsed * 0.14 - coreRoot.rotation.y) * 0.05;
+          coreRoot.rotation.x += (targetRotX + scrollOffset - coreRoot.rotation.x) * 0.05;
+          coreRoot.position.y = Math.sin(elapsed * 1.1) * 0.16;
+
+          waferMesh.rotation.z = elapsed * 0.35;
+          crystalMesh.rotation.y = -elapsed * 0.55;
+          crystalMesh.rotation.x = elapsed * 0.32;
+          holoMesh.rotation.y = elapsed * 0.22;
+
+          outerGyro.rotation.z = elapsed * 0.36;
+          outerGyro.rotation.x = 0.6 + Math.sin(elapsed * 0.5) * 0.18;
+          midGyro.rotation.y = -elapsed * 0.48;
+          innerGyro.rotation.x = elapsed * 0.62;
+
+          for (let i = 0; i < mascots.length; i++) {
+            const item = mascots[i];
+            const theta = item.baseAngle + elapsed * 0.28;
+            item.mesh.position.x = Math.cos(theta) * item.radius;
+            item.mesh.position.z = Math.sin(theta) * item.radius * 0.65;
+            item.mesh.position.y = Math.sin(elapsed * 1.6 + item.phase) * 0.45;
+            item.mesh.rotation.y = -theta + Math.PI * 0.5;
+          }
+
+          particleField.rotation.y = elapsed * 0.04;
+          renderer.render(scene, camera);
+        }
+
+        animate();
+      });
+    })();
+  </script>
+</body>
+</html>
+
